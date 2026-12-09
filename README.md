@@ -1,8 +1,10 @@
 # Native LHDC v5 on the Xperia 1 V
 
-A reversible SukiSU module for the Sony Xperia 1 V running the November 29, 2026 LineageOS 24 nightly. Version 2 uses the phone’s built-in Bluetooth. Playback through MOONDROP MIRAGE earbuds was confirmed by ear, and ADB showed an active A2DP output, LHDC v5 and transmitted audio frames after reboot and reconnection.
+A reversible SukiSU module for the Sony Xperia 1 V running the November 29, 2026 LineageOS 24 nightly. Version 2 uses the phone’s built-in Bluetooth. With v2.0, playback through MOONDROP MIRAGE earbuds was confirmed by ear, and ADB showed an active A2DP output, LHDC v5 and transmitted audio frames after reboot and reconnection.
 
-**[Download the tested v2 module](https://github.com/horse5g/xperia-1v-lineage-lhdc/raw/refs/heads/main/pdx234-LHDC-20261129-v2.zip)**
+**[Download v2.1](https://github.com/horse5g/xperia-1v-lineage-lhdc/releases/download/v2.1/pdx234-LHDC-20261129-v2.1.zip)**
+
+V2.1 verifies the LineageOS build during installation and at startup. When Android returns an empty `ro.lineage.version`, it reads the same property from `/product/etc/build.prop`. The log identifies the source and reports missing or unsupported builds.
 
 | Tested component | Version |
 | --- | --- |
@@ -15,7 +17,7 @@ A reversible SukiSU module for the Sony Xperia 1 V running the November 29, 2026
 
 ### Install
 
-1. Download the module ZIP linked above. Its SHA-256 is `453e265c1a83d8815ccce83252e9dcfda1c3553e21906a7901bd531cda744daa`. The GitHub **Code → Download ZIP** button downloads the repository wrapper and cannot be used in the module installer.
+1. Download the module ZIP linked above. Its SHA-256 is `a188e1c0ced3a0bbcf38eee295b7e48e53e6048f418600bce790d979aefce805`. The GitHub **Code → Download ZIP** button downloads the repository wrapper and cannot be used in the module installer.
 2. Disable any earlier Xperia LHDC module or generic LHDC audio-policy module and reboot if its policy is currently active. V2 uses its own two file mounts and needs no mount provider.
 3. In **SukiSU Nova → Modules**, install the downloaded module and reboot. The installer checks the build and firmware fingerprint. The startup script checks the original policy, driver and Qualcomm library hashes before applying either mount.
 4. Once Android has finished booting, enable LHDC in the earbud app, reconnect the earbuds and play a track. If the earbuds connected during boot and media stays on the speaker, disconnect and reconnect them or cycle Bluetooth once.
